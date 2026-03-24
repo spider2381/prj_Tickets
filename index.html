@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Tickets TI</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <h1>Sistema de Tickets TI</h1>
+
+    <form action="/tickets" method="POST">
+        <input name="titulo" placeholder="Título" required>
+        <textarea name="descripcion" placeholder="Descripción" required></textarea>
+        <select name="prioridad">
+            <option>Alta</option>
+            <option>Media</option>
+            <option>Baja</option>
+        </select>
+        <button type="submit">Crear Ticket</button>
+    </form>
+
+    <hr>
+
+    <div id="tickets"></div>
+
+    <script>
+fetch("/tickets")
+  .then(res => res.json())
+  .then(data => {
+    const div = document.getElementById("tickets");
+    data.forEach(t => {
+      div.innerHTML += `
+        <div class="ticket">
+          <strong>${t.Titulo}</strong> [${t.Prioridad}]<br>
+          ${t.Descripcion}<br>
+          Estado: ${t.Estado}<br>
+          ${t.Estado === "Abierto" ? `
+            <form action="/tickets/${t.Id}/cerrar" method="POST">
+              <button>Cerrar</button>
+            </form>` : ""}
+        </div>`;
+    });
+  });
+    </script>
+
+</body>
+</html>

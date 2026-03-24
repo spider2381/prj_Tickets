@@ -1,0 +1,12 @@
+body {
+    font-family: Arial;
+    margin: 40px;
+}
+
+.ticket {
+    border: 1px solid #ccc;
+    padding: 10px;
+    margin-bottom: 10px;
+}
+
+

@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - Sistema de Tickets TI</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="/">
+                <img src="/img/logo-chada.png" height="30" class="me-2">
+                <span class="fw-bold text-success">Sistema de Tickets TI</span>
+            </a>
+
+            <div class="ms-auto d-flex align-items-center">
+                <span id="nombreUsuario" class="me-2 fw-semibold"></span>
+                <span id="rolUsuario" class="badge me-2"></span>
+                <a href="/logout" class="btn btn-sm btn-outline-danger">
+                    <i class="bi bi-box-arrow-right"></i> Cerrar sesión
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-3">
+        <div id="alertSuccess"
+             class="alert alert-success alert-dismissible fade show d-none"
+             role="alert">
+            ✅ El ticket se creó correctamente.
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    </div>
+
+    <div class="container mt-4">
+
+        <!-- HEADER DASHBOARD -->
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+                <h4 class="mb-0">Dashboard</h4>
+                <p class="text-muted mb-0">Resumen de solicitudes</p>
+            </div>
+
+            <button class="btn btn-sm btn-outline-secondary"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#dashboardKPI"
+                    aria-expanded="true">
+                <i class="bi bi-chevron-up me-1"></i>
+                Ocultar resumen
+            </button>
+        </div>
+
+        <!-- DASHBOARD KPIs -->
+        <div id="dashboardKPI" class="collapse show">
+            <div class="row g-4 mb-4">
+
+                <!-- TOTAL -->
+                <div class="col-md-3">
+                    <div class="card shadow-sm">
+                        <div class="card-body text-center">
+                            <i class="bi bi-ticket-detailed fs-1 text-primary"></i>
+                            <h6 class="mt-2">Total</h6>
+                            <h3 id="kpiTotal">0</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ACTIVOS -->
+                <div class="col-md-3">
+                    <div class="card shadow-sm">
+                        <div class="card-body text-center">
+                            <i class="bi bi-hourglass-split fs-1 text-warning"></i>
+                            <h6 class="mt-2">Activos</h6>
+                            <h3 id="kpiActivos">0</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CERRADOS -->
+                <div class="col-md-3">
+                    <div class="card shadow-sm">
+                        <div class="card-body text-center">
+                            <i class="bi bi-check-circle fs-1 text-success"></i>
+                            <h6 class="mt-2">Cerrados</h6>
+                            <h3 id="kpiCerrados">0</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KPI REPORTE (SOLO ADMIN) -->
+                <div class="col-md-3 col-sm-6 solo-admin">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body text-center">
+                            <i class="bi bi-exclamation-triangle fs-1 text-danger"></i>
+                            <h6 class="mt-2 small text-muted">Módulo con más errores</h6>
+                            <h4 id="kpiModuloError" class="fw-bold">Cargando…</h4>
+                            <small class="text-muted">Últimos 30 días</small>
+                            <div class="mt-2">
+                                <a href="/reportes/general.html" class="btn btn-sm btn-outline-success">
+                                    Ver reporte
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- SEPARADOR -->
+        <div class="row my-5">
+            <div class="col">
+                <div class="d-flex align-items-center">
+                    <h5 class="mb-0 text-secondary">
+                        <i class="bi bi-ui-checks-grid me-2"></i>
+                        Acciones del sistema
+                    </h5>
+                    <hr class="flex-grow-1 ms-3">
+                </div>
+            </div>
+        </div>
+
+        <!-- ACCIONES -->
+        <div class="row g-4">
+
+            <!-- MIS TICKETS -->
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body text-center">
+                        <i class="bi bi-list-check fs-1 text-primary mb-3"></i>
+                        <h5 class="card-title">Mis Tickets</h5>
+                        <p class="text-muted">Consulta el estado de tus solicitudes</p>
+                        <a href="/consulta.html" class="btn btn-primary btn-sm">Ver Tickets</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CREAR TICKET -->
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body text-center">
+                        <i class="bi bi-plus-circle fs-1 text-success mb-3"></i>
+                        <h5 class="card-title">Crear Ticket</h5>
+                        <p class="text-muted">Reporta un nuevo problema o solicitud</p>
+                        <a href="/alta.html" class="btn btn-success btn-sm">Nuevo Ticket</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ADMINISTRACIÓN -->
+            <div class="col-md-4 solo-admin">
+                <div class="card h-100 shadow-sm border-warning">
+                    <div class="card-body text-center">
+                        <i class="bi bi-shield-lock fs-1 text-warning mb-3"></i>
+                        <h5 class="card-title">Administración</h5>
+                        <p class="text-muted">Gestiona todas las solicitudes del sistema</p>
+                        <a href="/consulta.html?admin=1" class="btn btn-warning btn-sm">
+                            Ver Todas
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- REPORTES (SOLO ADMIN) -->
+            <div class="col-md-4 solo-admin">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body text-center">
+                        <i class="bi bi-bar-chart-line fs-1 text-success"></i>
+                        <h5 class="mt-3">Reportes</h5>
+                        <p class="text-muted">Análisis de tickets y tendencias</p>
+                        <a href="/reportes/general.html" class="btn btn-success btn-sm">
+                            Ver Reportes
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <!-- ================= MODAL INACTIVIDAD (ELEGANTE) ================= -->
+    <div class="modal fade" id="modalInactividad" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg rounded-4">
+
+                <!-- HEADER -->
+                <div class="modal-header border-0 pb-0">
+                    <button type="button"
+                            class="btn-close ms-auto"
+                            data-bs-dismiss="modal"
+                            aria-label="Close">
+                    </button>
+                </div>
+
+                <!-- BODY -->
+                <div class="modal-body text-center px-4 pb-4">
+
+                    <!-- ICONO -->
+                    <div class="mb-3">
+                        <i class="bi bi-shield-exclamation fs-1 text-warning"></i>
+                    </div>
+
+                    <!-- TITULO -->
+                    <h5 class="fw-bold mb-2">
+                        Sesión por expirar
+                    </h5>
+
+                    <!-- TEXTO -->
+                    <p class="text-muted mb-3">
+                        Por seguridad, tu sesión se cerrará automáticamente
+                        si no detectamos actividad.
+                    </p>
+
+                    <!-- CONTADOR -->
+                    <div class="mb-4">
+                        <span class="badge bg-warning text-dark fs-6 px-3 py-2">
+                            ⏳ <span id="contadorInactividad">60</span> segundos
+                        </span>
+                    </div>
+
+                    <!-- BOTONES -->
+                    <div class="d-grid gap-2">
+                        <button type="button"
+                                class="btn btn-success"
+                                id="btnSeguirConectado">
+                            Seguir conectado
+                        </button>
+
+                        <button type="button"
+                                class="btn btn-outline-secondary"
+                                data-bs-dismiss="modal">
+                            Cerrar sesión
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        /* =========================
+           SESIÓN Y ROLES
+        ========================= */
+        fetch("/session", { credentials: "include" })
+            .then(res => res.json())
+            .then(user => {
+                document.getElementById("nombreUsuario").textContent = user.nombre;
+
+                const rolSpan = document.getElementById("rolUsuario");
+                if (user.esAdminTickets) {
+                    rolSpan.textContent = "Administrador";
+                    rolSpan.className = "badge bg-warning text-dark";
+                } else {
+                    rolSpan.textContent = "Usuario";
+                    rolSpan.className = "badge bg-primary";
+                }
+
+                if (!user.esAdminTickets) {
+                    document.querySelectorAll(".solo-admin")
+                        .forEach(el => el.style.display = "none");
+                }
+            });
+
+        /* =========================
+           KPI DASHBOARD
+        ========================= */
+        fetch("/dashboard/resumen", { credentials: "include" })
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById("kpiTotal").textContent = data.Total;
+                document.getElementById("kpiActivos").textContent = data.Activos;
+                document.getElementById("kpiCerrados").textContent = data.Cerrados;
+            });
+
+        /* =========================
+           KPI REPORTE (SOLO ADMIN)
+        ========================= */
+        fetch("/reportes/tickets-por-modulo", { credentials: "include" })
+            .then(r => r.json())
+            .then(data => {
+                const conteo = {};
+                data.forEach(r => {
+                    if (!r.Tipo || !r.Tipo.toUpperCase().includes("ERROR")) return;
+                    if (!conteo[r.Modulo]) conteo[r.Modulo] = 0;
+                    conteo[r.Modulo] += r.Total;
+                });
+
+                let top = "Sin errores";
+                let max = 0;
+
+                Object.keys(conteo).forEach(m => {
+                    if (conteo[m] > max) {
+                        max = conteo[m];
+                        top = `${m} (${max})`;
+                    }
+                });
+
+                document.getElementById("kpiModuloError").textContent = top;
+            })
+            .catch(() => {
+                document.getElementById("kpiModuloError").textContent = "Error";
+            });
+
+        /* =========================
+           ALERT SUCCESS
+        ========================= */
+        const params = new URLSearchParams(window.location.search);
+        if (params.get("success") === "1") {
+            const alert = document.getElementById("alertSuccess");
+            alert.classList.remove("d-none");
+            setTimeout(() => {
+                alert.classList.remove("show");
+                alert.classList.add("fade");
+            }, 4000);
+            window.history.replaceState({}, document.title, "/index.html");
+        }
+    </script>
+
+</body>
+</html>

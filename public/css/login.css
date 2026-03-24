@@ -1,0 +1,150 @@
+/* =========================
+   CONTENEDOR LOGIN
+========================= */
+.login-card {
+    max-width: 900px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* =========================
+   ANIMACIÓN ENTRADA LOGIN
+========================= */
+@keyframes slideDownFade {
+    0% {
+        opacity: 0;
+        transform: translateY(-140px);
+    }
+
+    60% {
+        opacity: 1;
+        transform: translateY(12px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.login-animado {
+    animation: slideDownFade 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
+    animation-fill-mode: both;
+}
+
+/* =========================
+   SHAKE ERROR LOGIN
+========================= */
+@keyframes shakeX {
+    0% {
+        transform: translateX(0);
+    }
+
+    15% {
+        transform: translateX(-10px);
+    }
+
+    30% {
+        transform: translateX(10px);
+    }
+
+    45% {
+        transform: translateX(-8px);
+    }
+
+    60% {
+        transform: translateX(8px);
+    }
+
+    75% {
+        transform: translateX(-4px);
+    }
+
+    90% {
+        transform: translateX(4px);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+}
+
+.login-error {
+    animation: shakeX 0.45s ease-in-out;
+    border: 1px solid #dc3545;
+}
+/* =========================
+   SHAKE SOLO INPUTS
+========================= */
+
+@keyframes shakeInput {
+    0% {
+        transform: translateX(0);
+    }
+
+    20% {
+        transform: translateX(-6px);
+    }
+
+    40% {
+        transform: translateX(6px);
+    }
+
+    60% {
+        transform: translateX(-4px);
+    }
+
+    80% {
+        transform: translateX(4px);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+}
+
+.input-error {
+    animation: shakeInput 0.4s ease-in-out;
+    border-color: #dc3545 !important;
+}
+/* =========================
+   SHAKE SOLO CONTRASEÑA
+========================= */
+
+@keyframes shakeInput {
+    0% {
+        transform: translateX(0);
+    }
+
+    20% {
+        transform: translateX(-6px);
+    }
+
+    40% {
+        transform: translateX(6px);
+    }
+
+    60% {
+        transform: translateX(-4px);
+    }
+
+    80% {
+        transform: translateX(4px);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+}
+
+.input-error {
+    animation: shakeInput 0.4s ease-in-out;
+    border-color: #dc3545 !important;
+}
+
+/* Mensaje de error contraseña */
+.password-error {
+    color: #dc3545;
+    font-size: 0.8rem;
+    margin-top: 4px;
+}
